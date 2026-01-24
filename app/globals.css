@@ -4,40 +4,43 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Light mode - Professional crisis management aesthetic */
-  --background: oklch(0.98 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.6 0.15 12);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.93 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.6 0.15 12);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.6 0.22 13);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0 0);
+  /* Primary emergency colors */
+  --background: oklch(0.95 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(0.98 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(0.98 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  /* Emergency red accent */
+  --primary: oklch(0.62 0.29 29.23);
+  --primary-foreground: oklch(0.95 0 0);
+  /* Secondary slate */
+  --secondary: oklch(0.75 0 0);
+  --secondary-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.88 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  /* Accent blue */
+  --accent: oklch(0.55 0.22 258.75);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.62 0.29 29.23);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.85 0 0);
   --input: oklch(0.92 0 0);
-  --ring: oklch(0.6 0.15 12);
-  --chart-1: oklch(0.6 0.22 13);
-  --chart-2: oklch(0.55 0.18 45);
-  --chart-3: oklch(0.65 0.15 120);
-  --chart-4: oklch(0.5 0.16 200);
-  --chart-5: oklch(0.7 0.12 300);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --ring: oklch(0.55 0.22 258.75);
+  --chart-1: oklch(0.62 0.29 29.23);
+  --chart-2: oklch(0.55 0.22 258.75);
+  --chart-3: oklch(0.65 0.2 142.48);
+  --chart-4: oklch(0.75 0.15 70.08);
+  --chart-5: oklch(0.65 0.25 286.48);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.98 0 0);
+  --sidebar-foreground: oklch(0.15 0 0);
+  --sidebar-primary: oklch(0.62 0.29 29.23);
+  --sidebar-primary-foreground: oklch(0.95 0 0);
+  --sidebar-accent: oklch(0.55 0.22 258.75);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.85 0 0);
+  --sidebar-ring: oklch(0.55 0.22 258.75);
 }
 
 .dark {
@@ -125,21 +128,21 @@
   }
 }
 
-/* Scrollbar styling for better visual consistency */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Leaflet map styles */
+.leaflet-container {
+  @apply bg-muted;
+  font-family: inherit;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+.leaflet-control {
+  @apply bg-card border border-border rounded-lg shadow-lg;
 }
 
-::-webkit-scrollbar-thumb {
-  background: oklch(0.85 0 0);
-  border-radius: 4px;
+.leaflet-popup-content-wrapper {
+  @apply bg-card border border-border rounded-lg shadow-lg;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.75 0 0);
+.leaflet-popup-content {
+  @apply text-card-foreground;
+  margin: 0 !important;
 }
