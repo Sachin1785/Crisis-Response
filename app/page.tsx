@@ -75,6 +75,34 @@ const mockIncidents = [
   },
 ]
 
+const mockPersonnel = [
+  // Delhi area personnel (near incident 1)
+  { id: 1, name: "Delhi Fire-01", location: { lat: 28.7041, lng: 77.1025 }, status: "on-scene", assignedIncident: 1, role: "Fire Fighter" },
+  { id: 2, name: "Delhi Fire-02", location: { lat: 28.7045, lng: 77.1028 }, status: "on-scene", assignedIncident: 1, role: "Fire Fighter" },
+  { id: 3, name: "Delhi Fire-03", location: { lat: 28.7038, lng: 77.1022 }, status: "on-scene", assignedIncident: 1, role: "Fire Fighter" },
+  { id: 4, name: "Delhi Fire-04", location: { lat: 28.7055, lng: 77.1035 }, status: "available", assignedIncident: null, role: "Fire Fighter" },
+  { id: 5, name: "Delhi Medical-01", location: { lat: 28.7030, lng: 77.1015 }, status: "available", assignedIncident: null, role: "Paramedic" },
+
+  // Mumbai area personnel (near incident 2)
+  { id: 6, name: "Mumbai Police-04", location: { lat: 19.0906, lng: 72.8679 }, status: "on-scene", assignedIncident: 2, role: "Police Officer" },
+  { id: 7, name: "Mumbai Police-05", location: { lat: 19.0908, lng: 72.8682 }, status: "on-scene", assignedIncident: 2, role: "Police Officer" },
+  { id: 8, name: "Mumbai Medical-01", location: { lat: 19.0915, lng: 72.8690 }, status: "en-route", assignedIncident: 2, role: "Paramedic" },
+  { id: 9, name: "Mumbai Fire-01", location: { lat: 19.0895, lng: 72.8665 }, status: "available", assignedIncident: null, role: "Fire Fighter" },
+
+  // Bangalore area personnel (near incident 3)
+  { id: 10, name: "Bangalore Medical-06", location: { lat: 12.9720, lng: 77.5950 }, status: "en-route", assignedIncident: 3, role: "Paramedic" },
+  { id: 11, name: "Bangalore Medical-07", location: { lat: 12.9718, lng: 77.5948 }, status: "en-route", assignedIncident: 3, role: "Paramedic" },
+  { id: 12, name: "Bangalore Police-01", location: { lat: 12.9710, lng: 77.5940 }, status: "available", assignedIncident: null, role: "Police Officer" },
+  { id: 13, name: "Bangalore Fire-01", location: { lat: 12.9725, lng: 77.5955 }, status: "available", assignedIncident: null, role: "Fire Fighter" },
+
+  // Pune area personnel (near incident 4)
+  { id: 14, name: "Pune Hazmat-1", location: { lat: 18.5595, lng: 73.8081 }, status: "on-scene", assignedIncident: 4, role: "Hazmat Specialist" },
+  { id: 15, name: "Pune Emergency-08", location: { lat: 18.5598, lng: 73.8085 }, status: "on-scene", assignedIncident: 4, role: "Emergency Response" },
+  { id: 16, name: "Pune Emergency-09", location: { lat: 18.5592, lng: 73.8078 }, status: "on-scene", assignedIncident: 4, role: "Emergency Response" },
+  { id: 17, name: "Pune Medical-01", location: { lat: 18.5600, lng: 73.8090 }, status: "en-route", assignedIncident: 4, role: "Paramedic" },
+  { id: 18, name: "Pune Fire-01", location: { lat: 18.5585, lng: 73.8070 }, status: "available", assignedIncident: null, role: "Fire Fighter" },
+]
+
 export default function CrisisCommandDashboard() {
   const [selectedIncident, setSelectedIncident] = useState<(typeof mockIncidents)[0] | null>(mockIncidents[0])
   const [incidents, setIncidents] = useState(mockIncidents)
@@ -122,25 +150,23 @@ export default function CrisisCommandDashboard() {
               <div key={incident.id}>
                 <button
                   onClick={() => handleSelectIncident(incident)}
-                  className={`w-full text-left p-3 rounded-lg transition-all ${
-                    selectedIncident?.id === incident.id
+                  className={`w-full text-left p-3 rounded-lg transition-all ${selectedIncident?.id === incident.id
                       ? "bg-accent/20 border border-accent"
                       : "bg-muted/30 border border-transparent hover:bg-muted/50"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-start justify-between mb-2">
                     <h3 className="font-semibold text-sm text-foreground flex-1 pr-2 line-clamp-1">{incident.title}</h3>
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <span
-                        className={`text-xs px-2 py-1 rounded ${
-                          incident.severity === "critical"
+                        className={`text-xs px-2 py-1 rounded ${incident.severity === "critical"
                             ? "bg-primary/20 text-primary"
                             : incident.severity === "high"
                               ? "bg-orange-500/20 text-orange-600 dark:text-orange-400"
                               : incident.severity === "medium"
                                 ? "bg-yellow-500/20 text-yellow-600 dark:text-yellow-400"
                                 : "bg-green-500/20 text-green-600 dark:text-green-400"
-                        }`}
+                          }`}
                       >
                         {incident.severity.toUpperCase()}
                       </span>
@@ -206,7 +232,7 @@ export default function CrisisCommandDashboard() {
         {/* Map */}
         <div className="flex-1 overflow-hidden p-4">
           <div className="w-full h-full rounded-lg overflow-hidden border border-border bg-muted">
-            <MapComponent incidents={incidents} selectedIncident={selectedIncident} />
+            <MapComponent incidents={incidents} selectedIncident={selectedIncident} personnel={mockPersonnel} />
           </div>
         </div>
       </div>

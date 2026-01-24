@@ -14,11 +14,20 @@ interface MapComponentProps {
     responders: string[]
   }>
   selectedIncident: Array<any> | null
+  personnel: Array<{
+    id: number
+    name: string
+    location: { lat: number; lng: number }
+    status: "on-scene" | "en-route" | "available"
+    assignedIncident: number | null
+    role: string
+  }>
 }
 
-export default function MapComponent({ incidents, selectedIncident }: MapComponentProps) {
+export default function MapComponent({ incidents, selectedIncident, personnel }: MapComponentProps) {
   const mapRef = useRef<L.Map | null>(null)
   const markersRef = useRef<Record<number, L.Marker>>({})
+  const personnelMarkersRef = useRef<Record<number, L.Marker>>({})
 
   useEffect(() => {
     if (!mapRef.current) {
@@ -34,7 +43,7 @@ export default function MapComponent({ incidents, selectedIncident }: MapCompone
       }).addTo(mapRef.current)
     }
 
-    // Update markers
+    // Update incident markers
     Object.values(markersRef.current).forEach((marker) => marker.remove())
     markersRef.current = {}
 
@@ -76,14 +85,63 @@ export default function MapComponent({ incidents, selectedIncident }: MapCompone
       markersRef.current[incident.id] = marker
 
       if (isSelected) {
-        mapRef.current?.setView([incident.location.lat, incident.location.lng], 6)
+        mapRef.current?.setView([incident.location.lat, incident.location.lng], 16)
       }
+    })
+
+    // Update personnel markers
+    Object.values(personnelMarkersRef.current).forEach((marker) => marker.remove())
+    personnelMarkersRef.current = {}
+
+    personnel.forEach((person) => {
+      // Color based on status
+      let color = "#3b82f6" // available (blue)
+      let statusText = "Available"
+      if (person.status === "on-scene") {
+        color = "#22c55e" // green
+        statusText = "On Scene"
+      } else if (person.status === "en-route") {
+        color = "#f59e0b" // amber
+        statusText = "En Route"
+      }
+
+      // Create person icon SVG
+      const personIcon = `
+        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="15" fill="${color}" opacity="0.2"/>
+          <circle cx="16" cy="16" r="12" fill="${color}" opacity="0.4"/>
+          <g transform="translate(16, 16)">
+            <circle cx="0" cy="-3" r="3" fill="white"/>
+            <path d="M -4 8 Q -4 2 0 2 Q 4 2 4 8 Z" fill="white"/>
+          </g>
+        </svg>
+      `
+
+      const icon = L.divIcon({
+        html: personIcon,
+        className: "personnel-marker",
+        iconSize: [32, 32] as [number, number],
+        iconAnchor: [16, 16],
+      })
+
+      const marker = L.marker([person.location.lat, person.location.lng], {
+        icon,
+      })
+        .bindPopup(`
+          <div class="font-semibold">${person.name}</div>
+          <div class="text-sm">Role: ${person.role}</div>
+          <div class="text-sm">Status: <span style="color: ${color}; font-weight: bold;">${statusText}</span></div>
+          ${person.assignedIncident ? `<div class="text-sm">Incident: #${person.assignedIncident}</div>` : ""}
+        `)
+        .addTo(mapRef.current!)
+
+      personnelMarkersRef.current[person.id] = marker
     })
 
     return () => {
       // Cleanup
     }
-  }, [incidents, selectedIncident])
+  }, [incidents, selectedIncident, personnel])
 
   return <div id="map" className="w-full h-full" />
 }
